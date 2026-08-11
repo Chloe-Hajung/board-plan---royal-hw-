@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>기획서 - 자유게시판 서비스</title>
+<style>
+:root{
+  --primary:#4b67d1;
+  --primary-light:#6d8ef7;
+  --primary-lighter:#86b4ff;
+  --bg:#f6f7fb;
+  --card:#ffffff;
+  --text:#333;
+  --text-soft:#6b7280;
+  --border:#e7eaf3;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:"Pretendard","Noto Sans KR",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.8;
+}
+header{
+  background:linear-gradient(135deg,var(--primary-light),var(--primary-lighter));
+  color:white;
+  padding:70px 30px;
+  text-align:center;
+}
+header .eyebrow{
+  display:inline-block;
+  background:rgba(255,255,255,.2);
+  padding:6px 16px;
+  border-radius:20px;
+  font-size:13px;
+  font-weight:600;
+  margin-bottom:16px;
+}
+header h1{font-size:38px;margin:0 0 12px;}
+header p{font-size:17px;opacity:.95;margin:0;}
+.container{max-width:1000px;margin:auto;padding:50px 25px;}
+section{
+  background:white;
+  margin-bottom:28px;
+  padding:34px;
+  border-radius:20px;
+  box-shadow:0 8px 30px rgba(0,0,0,.05);
+}
+h2{color:var(--primary);font-size:24px;margin-top:0;}
+h3{font-size:17px;margin:22px 0 8px;}
+h3:first-child{margin-top:0;}
+.badge{
+  display:inline-block;
+  background:#e8efff;
+  color:var(--primary);
+  padding:4px 12px;
+  border-radius:14px;
+  font-size:12px;
+  font-weight:700;
+  margin-right:8px;
+}
+ul{padding-left:20px;margin:8px 0;}
+li{margin-bottom:6px;}
+.feature-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:18px;
+  margin-top:20px;
+}
+.feature-card{
+  background:#f8faff;
+  padding:24px;
+  border-radius:16px;
+  border:1px solid var(--border);
+}
+.feature-card .num{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:28px;height:28px;
+  background:var(--primary);
+  color:#fff;
+  border-radius:50%;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+.feature-card h3{margin-top:0;color:#4160c6;}
+.feature-card p{margin:6px 0;font-size:14px;color:var(--text-soft);}
+.wireframe{
+  background:#1f2430;
+  color:#c4c9d8;
+  border-radius:14px;
+  padding:24px;
+  font-family:"SFMono-Regular",Menlo,Consolas,monospace;
+  font-size:13px;
+  overflow-x:auto;
+  line-height:1.9;
+  white-space:pre;
+}
+.wireframe .hot{color:#ffb86c;}
+.wireframe .timer{color:#86b4ff;}
+.wireframe .btn{color:#8effa0;}
+.mock{
+  background:#f8faff;
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+  margin-top:20px;
+}
+.mock-hot{
+  background:#fff4e8;
+  padding:16px 20px;
+  border-bottom:1px solid var(--border);
+}
+.mock-hot .label{font-size:12px;font-weight:800;color:#e08a2c;margin-bottom:8px;}
+.mock-hot .item{font-size:14px;margin-bottom:6px;color:#4a3620;}
+.mock-search{padding:14px 20px;border-bottom:1px solid var(--border);}
+.mock-search input{
+  width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--border);
+  font-size:13px;color:#999;background:#fff;
+}
+.mock-list{padding:8px 0;}
+.mock-row{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 20px;border-bottom:1px solid #f0f2fa;font-size:14px;
+}
+.mock-row .timer{
+  font-size:12px;font-weight:700;color:#4b67d1;background:#eef1ff;
+  padding:4px 10px;border-radius:10px;white-space:nowrap;
+}
+.mock-row .title{flex:1;color:#333;}
+.mock-row .meta{font-size:12px;color:var(--text-soft);}
+.mock-write{
+  padding:16px 20px;text-align:right;
+}
+.mock-write button{
+  background:linear-gradient(135deg,var(--primary-light),var(--primary-lighter));
+  color:#fff;border:none;padding:10px 22px;border-radius:10px;font-weight:700;font-size:13px;
+}
+.policy-list{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;
+}
+.policy-item{
+  background:#f8faff;border:1px solid var(--border);
+  border-radius:12px;padding:14px 16px;font-size:14px;
+  display:flex;gap:10px;align-items:flex-start;
+}
+.policy-item .check{color:var(--primary);font-weight:800;}
+@media(max-width:700px){
+  .policy-list{grid-template-columns:1fr;}
+  header h1{font-size:28px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="eyebrow">PRD · 기획서</span>
+  <h1>돌싱 플랫폼 자유게시판 서비스</h1>
+  <p>형식과 주제에 얽매이지 않는, 휘발성 있는 자유 소통 공간</p>
+</header>
+
+<div class="container">
+
+<section>
+  <h2>1. 서비스 개요</h2>
+  <h3>목적</h3>
+  <p>돌싱(이혼 남녀) 유저들이 형식과 주제에 얽매이지 않고 자유롭게 소통할 수 있는 오픈 커뮤니티 공간 제공</p>
+  <h3>핵심 차별점</h3>
+  <div class="policy-list">
+    <div class="policy-item"><span class="check">✓</span>익명성 배제 — 실명/닉네임 기반의 책임감 있는 소통</div>
+    <div class="policy-item"><span class="check">✓</span>타이머 기능 — 글쓴이가 설정한 유효기간 후 자동 삭제</div>
+    <div class="policy-item"><span class="check">✓</span>프라이버시 보호 및 휘발성 소통을 통한 심리적 부담 완화</div>
+  </div>
+</section>
+
+<section>
+  <h2>2. 주요 기능 정의</h2>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <span class="num">1</span>
+      <h3>게시글 작성 및 멀티미디어 업로드</h3>
+      <p><b>콘텐츠 구성:</b> 텍스트, 이미지, 영상 업로드 지원</p>
+      <p><b>분류 체계:</b> 나이·성별 카테고리 없음. 소프트 분류 태그(일상, 고민, 수다 등 · 선택 사항)</p>
+      <p><b>익명성 정책:</b> 익명 작성 불가 — 작성자 프로필/닉네임/인증 마크 항상 노출</p>
+    </div>
+    <div class="feature-card">
+      <span class="num">2</span>
+      <h3>타이머 기능 (자동 삭제)</h3>
+      <p><b>개념:</b> 글쓴이가 게시글 유지 시간을 직접 설정</p>
+      <p><b>설정 범위:</b> 최소 1시간 ~ 최대 1달 (시간/일/주 단위 선택)</p>
+      <p><b>동작 방식:</b> 만료 시각 도달 시 즉시 완전 삭제(또는 휴지통 이동 후 영구 삭제). 잔여 시간은 목록·상세에서 시각적으로 표시</p>
+    </div>
+    <div class="feature-card">
+      <span class="num">3</span>
+      <h3>콘텐츠 필터링 (불법물 차단)</h3>
+      <p><b>자동 필터링:</b> 이미지·영상 업로드 시 AI 기반 미디어 검사(NSFW API 등) 연동, 불법 촬영물·음란물·폭력성 미디어 자동 차단</p>
+      <p><b>신고 시스템:</b> 유저 신고 누적 시 운영진 검토 후 즉각 조치</p>
+    </div>
+    <div class="feature-card">
+      <span class="num">4</span>
+      <h3>상호작용 (댓글 · 좋아요)</h3>
+      <p><b>댓글:</b> 모든 유저 작성 가능, 실명/닉네임 노출, 대댓글 포함</p>
+      <p><b>좋아요:</b> 게시글 공감 표현 기능</p>
+    </div>
+    <div class="feature-card">
+      <span class="num">5</span>
+      <h3>목록 및 랭킹 시스템</h3>
+      <p><b>기본 목록 뷰:</b> 제목만 보여지는 리스트형 목록 (작성자·조회수·좋아요 수·남은 타이머 시간 함께 노출)</p>
+      <p><b>인기(HOT) 게시글:</b> 조회수·좋아요 기반 알고리즘 산정, 상단 '인기글/베스트 랭킹' 섹션으로 분리 노출</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>3. 화면 구성 (Wireframe)</h2>
+  <p style="color:var(--text-soft);font-size:14px;">텍스트 와이어프레임을 실제 화면처럼 시각화한 목업이에요.</p>
+  <div class="mock">
+    <div class="mock-hot">
+      <div class="label">🔥 인기글 / HOT 게시물 랭킹</div>
+      <div class="item">1. [일상] 오늘 날씨가 참 좋네요... <span style="color:#b98330;">조회 1.2k</span></div>
+      <div class="item">2. [고민] 주말에 뭐하시나요? <span style="color:#b98330;">좋아요 45</span></div>
+    </div>
+    <div class="mock-search"><input placeholder="제목 검색"></div>
+    <div class="mock-list">
+      <div class="mock-row">
+        <span class="timer">⏱ 23시간 남음</span>
+        <span class="title">제목이 들어가는 자리입니다...</span>
+        <span class="meta">댓글 5</span>
+      </div>
+      <div class="mock-row">
+        <span class="timer">⏱ 5일 남음</span>
+        <span class="title">두 번째 글 제목입니다. 사진 첨부됨</span>
+        <span class="meta">댓글 12</span>
+      </div>
+      <div class="mock-row">
+        <span class="timer">⏱ 2주 남음</span>
+        <span class="title">세 번째 자유로운 이야기입니다.</span>
+        <span class="meta">댓글 2</span>
+      </div>
+    </div>
+    <div class="mock-write"><button>+ 글쓰기</button></div>
+  </div>
+
+  <p style="color:var(--text-soft);font-size:13px;margin-top:18px;">원본 텍스트 와이어프레임</p>
+  <div class="wireframe">+---------------------------------------------------+
+| [상단 영역] <span class="hot">인기글 / HOT 게시물 랭킹</span> (조회수/좋아요 기준)   |
+| 1. [일상] 오늘 날씨가 참 좋네요... (조회 1.2k)         |
+| 2. [고민] 주말에 뭐하시나요? (좋아요 45)                |
++---------------------------------------------------+
+| [검색 및 필터]  (제목 검색창)                      |
++---------------------------------------------------+
+| [게시글 목록 - 제목 중심 뷰]                         |
+| <span class="timer">⏱ 23시간 남음</span> | 제목이 들어가는 자리입니다... [댓글 5]       |
+| <span class="timer">⏱ 5일 남음</span>   | 두 번째 글 제목입니다. 사진 첨부됨 [댓글 12]     |
+| <span class="timer">⏱ 2주 남음</span>   | 세 번째 자유로운 이야기입니다. [댓글 2]        |
++---------------------------------------------------+
+|                                       <span class="btn">[+ 글쓰기]</span>  |
++---------------------------------------------------+</div>
+</section>
+
+</div>
+</body>
+</html>
